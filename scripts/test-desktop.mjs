@@ -76,9 +76,10 @@ try {
     body: JSON.stringify({ idToken: "fixture-google-token" }),
   });
   assert.equal(callback.status, 204);
-  await expect(page.locator(".account-bar")).toContainText(testEmail);
+  const signOut = page.getByRole("button", { name: "Terminar sessão", exact: true });
+  await expect(signOut).toBeEnabled();
   assert.equal(exchanges, 1);
-  await page.getByRole("button", { name: "Terminar sessão", exact: true }).click();
+  await signOut.click();
   await page.getByRole("button", { name: "Continuar com Google" }).click();
   await expect(page.getByRole("button", { name: "Cancelar", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Cancelar", exact: true }).click();

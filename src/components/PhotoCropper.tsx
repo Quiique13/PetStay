@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { RotateCcw, X } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext.tsx";
 import { cropSquarePhoto } from "../utils/photo-crop.ts";
+import { ModalBackdrop } from "./ModalBackdrop.tsx";
 import "./PhotoCropper.css";
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
@@ -78,7 +79,7 @@ export function PhotoCropper({ image, onUse, onCancel }: {
   }
 
   return createPortal(
-    <div className="overlay photo-crop-overlay">
+    <ModalBackdrop className="photo-crop-overlay" onDismiss={onCancel}>
       <div className="dialog photo-crop-dialog" ref={dialog} role="dialog" aria-modal="true" aria-label={t("Recortar fotografia")} aria-describedby={hintId}>
         <button className="close" type="button" aria-label={t("Fechar")} onClick={onCancel}><X /></button>
         <h2>{t("Recortar fotografia")}</h2>
@@ -111,6 +112,6 @@ export function PhotoCropper({ image, onUse, onCancel }: {
           }}>{t("Usar fotografia")}</button>
         </div>
       </div>
-    </div>, document.body,
+    </ModalBackdrop>, document.body,
   );
 }

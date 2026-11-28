@@ -4,7 +4,8 @@ import { useBirthdayAlerts } from "../hooks/useBirthdayAlerts.ts";
 import { BirthdayNotifications } from "./BirthdayNotifications.tsx";
 import { BirthdaysCalendar } from "./BirthdaysCalendar.tsx";
 import { BookingPriceFields } from "./BookingPriceFields.tsx";
-import { clientKey, groupClients } from "../utils/clients.ts";
+import { clientKey, groupClients, guestContacts, guestContactLabel } from "../utils/clients.ts";
+import { ModalBackdrop } from "./ModalBackdrop.tsx";
 import {
   ageGroupFromBirth,
   ageInMonths,
@@ -54,6 +55,8 @@ import { SettingsPage } from "./SettingsPage.tsx";
 import { SeasonEditor } from "./SeasonEditor.tsx";
 import { monthlyRevenue } from "../utils/seasons.ts";
 import { InstallMobile } from "./InstallMobile.tsx";
+import { LegalContactLinks } from "./LegalLinks.tsx";
+import { SignOutButton } from "./SignOutButton.tsx";
 import { isMobileApp, isNativeApp } from "../services/storage-mode.ts";
 import hotelDog from "../assets/hotel-dog.jpg";
 import {
@@ -152,6 +155,7 @@ export default function Dashboard() {
     setFormError("");
     if (!modal) {
       setGuestPhoto("");
+      setReadingPhoto(false);
       setEditingGuest(null);
       setSelectedClient("");
       setEditingBooking(null);
@@ -705,6 +709,11 @@ export default function Dashboard() {
                           <hr />
                           <small>{t("TUTOR")}</small>
                           <h4>{g.owner}</h4>
+                          {guestContacts(g).map((contact, index) => (
+                            <p className="guestcard-phone" key={`${index}-${contact.phone}`}>
+                              {guestContactLabel(contact)}
+                            </p>
+                          ))}
                           <p>
                             {g.neutered === undefined
                               ? t("Castração por indicar")
@@ -1081,11 +1090,12 @@ export default function Dashboard() {
                 v{import.meta.env.VITE_APP_VERSION}
               </span>
             </span>
+            <LegalContactLinks />
           </footer>
         </section>
       </main>
       {modal && (
-        <div className="overlay">
+        <ModalBackdrop onDismiss={() => S(null)}>
           <div
             className={`dialog ${modal === "guest" ? "dog-profile-dialog" : ""}`}
             role="dialog"
@@ -1133,13 +1143,18 @@ export default function Dashboard() {
             ) : modal === "data" ? (
               <DataTransfer />
             ) : modal === "profile" ? (
-              <HotelProfileForm
-                initial={hotel}
-                onSubmit={(profile) => {
-                  persist("hotel", profile);
-                  S(null);
-                }}
-              />
+              <>
+                <HotelProfileForm
+                  initial={hotel}
+                  onSubmit={(profile) => {
+                    persist("hotel", profile);
+                    S(null);
+                  }}
+                />
+                <div className="profile-account-actions">
+                  <SignOutButton />
+                </div>
+              </>
             ) : modal === "booking" && guests.length === 0 ? (
               <EmptyState
                 title={t("Vamos conhecer o primeiro hóspede")}
@@ -1184,6 +1199,11 @@ export default function Dashboard() {
                       setFormError("Já existe um hóspede com este nome.");
                       return;
                     }
+                    const contactNames = fields.getAll("ownerContactName");
+                    const ownerContacts = fields.getAll("ownerContactPhone").map((phone, index) => ({
+                      phone: String(phone),
+                      name: String(contactNames[index] ?? "") || undefined,
+                    }));
                     persist("guests", [
                       ...guests.filter((g) => g.name !== editingGuest),
                       {
@@ -1194,6 +1214,7 @@ export default function Dashboard() {
                               clientKey(client.name) ===
                               clientKey(field("owner")),
                           )?.name ?? field("owner").trim().replace(/\s+/g, " "),
+                        ownerContacts: ownerContacts.length ? ownerContacts : undefined,
                         breed: field("breed"),
                         age,
                         birthDate: birthDate || undefined,
@@ -1393,7 +1414,7 @@ export default function Dashboard() {
               </p>
             )}
           </div>
-        </div>
+        </ModalBackdrop>
       )}
     </div>
   );

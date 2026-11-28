@@ -9,9 +9,18 @@ export interface HotelProfile {
   avatar: string;
 }
 
+export interface GuestContact {
+  phone: string;
+  name?: string;
+}
+
 export interface Guest {
   name: string;
   owner: string;
+  ownerContacts?: GuestContact[];
+  /** Legacy guests stored unnamed numbers. */
+  ownerPhones?: string[];
+  ownerPhone?: string;
   breed: string;
   age: AgeGroup;
   birthDate?: string;

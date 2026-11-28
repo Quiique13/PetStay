@@ -101,6 +101,35 @@
 .dog-form-section p {
   margin: 0;
 }
+.dog-contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dog-contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: calc(12px * var(--text-scale, 1));
+  overflow-wrap: anywhere;
+}
+.dog-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+.dog-contact-actions button {
+  min-height: 40px;
+}
+.dog-contact-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
 .dialog .dog-status-option {
   display: flex;
   align-items: center;

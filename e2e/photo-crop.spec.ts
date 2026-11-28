@@ -107,6 +107,13 @@ test("dog photos support square crops, dragging, zoom, cancellation and saved fr
   await expect(editor).toBeVisible();
   await expect(editor).toHaveJSProperty("inert", false);
   await expect(preview).toHaveAttribute("src", saved!);
+  await editor.getByRole("button", { name: "Recortar fotografia", exact: true }).click();
+  await cropper.getByLabel("Zoom").press("End");
+  await page.mouse.click(3, 3);
+  await expect(cropper).toHaveCount(0);
+  await expect(editor).toBeVisible();
+  await expect(editor).toHaveJSProperty("inert", false);
+  await expect(preview).toHaveAttribute("src", saved!);
   await editor.locator('[name="name"]').fill("Isha");
   await editor.locator('[name="owner"]').fill("Ana");
   await editor.locator('[name="breed"]').fill("Labrador");

@@ -5,12 +5,17 @@ export const authMessages = {
     "Terminez la connexion dans le navigateur qui s’est ouvert.",
     "Completa el inicio de sesión en el navegador que se ha abierto.",
   ],
-  "Iniciar sessão no PetStay": ["Sign in to PetStay", "Se connecter à PetStay", "Iniciar sesión en PetStay"],
-  "Sessão enviada à aplicação. Pode fechar este separador e voltar ao PetStay.": [
-    "Sign-in sent to the app. You can close this tab and return to PetStay.",
-    "Connexion transmise à l’application. Vous pouvez fermer cet onglet et revenir à PetStay.",
-    "Inicio de sesión enviado a la aplicación. Puedes cerrar esta pestaña y volver a PetStay.",
+  "Iniciar sessão no PetStay": [
+    "Sign in to PetStay",
+    "Se connecter à PetStay",
+    "Iniciar sesión en PetStay",
   ],
+  "Sessão enviada à aplicação. Pode fechar este separador e voltar ao PetStay.":
+    [
+      "Sign-in sent to the app. You can close this tab and return to PetStay.",
+      "Connexion transmise à l’application. Vous pouvez fermer cet onglet et revenir à PetStay.",
+      "Inicio de sesión enviado a la aplicación. Puedes cerrar esta pestaña y volver a PetStay.",
+    ],
   "Continue com Google neste navegador para entrar na aplicação PetStay.": [
     "Continue with Google in this browser to sign in to the PetStay app.",
     "Continuez avec Google dans ce navigateur pour vous connecter à l’application PetStay.",

@@ -6,15 +6,22 @@ import { useHotel } from "./context/HotelContext.tsx";
 import { Brand } from "./components/Brand.tsx";
 import { Onboarding } from "./components/Onboarding.tsx";
 import Dashboard from "./components/Dashboard.tsx";
-import { AccountBar } from "./components/AccountBar.tsx";
 import { CloudSyncBanner } from "./components/CloudSyncBanner.tsx";
+import { LegalContactLinks } from "./components/LegalLinks.tsx";
+import { SignOutButton } from "./components/SignOutButton.tsx";
 
 export default function App() {
+  const storage = useHotel();
   return (
     <>
-      <AccountBar />
       <CloudSyncBanner />
       <HotelApp />
+      {(storage.conflict || !storage.data?.hotel) && (
+        <footer className="standalone-footer">
+          <LegalContactLinks />
+          <SignOutButton />
+        </footer>
+      )}
     </>
   );
 }

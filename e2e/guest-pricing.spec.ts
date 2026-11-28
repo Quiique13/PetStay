@@ -28,6 +28,16 @@ test("guest photos, custom prices, monthly calendar and hotel photo changes pers
   await expect(dialog.locator(".guest-photo-preview")).toBeVisible();
   await dialog.locator('[name="name"]').fill("Bobi");
   await dialog.locator('[name="owner"]').fill("Maria");
+  const tutorPhone = dialog.getByLabel("Telefone do tutor", { exact: true });
+  const contactName = dialog.getByLabel("Nome do contacto (opcional)", { exact: true });
+  const addNumber = dialog.getByRole("button", { name: "Adicionar número", exact: true });
+  await expect(addNumber).toBeDisabled();
+  await contactName.fill("Maria");
+  await tutorPhone.fill("+351 910 000 000");
+  await addNumber.click();
+  await expect(dialog.locator(".dog-contact-list")).toContainText("Maria · +351 910 000 000");
+  await expect(contactName).toHaveValue("");
+  await tutorPhone.fill("+351 920 000 000");
   await dialog.locator('[name="breed"]').fill("Labrador");
   await dialog.locator('[name="birthDate"]').fill("2020-05-15");
   const today = new Date();
@@ -46,6 +56,12 @@ test("guest photos, custom prices, monthly calendar and hotel photo changes pers
   await expect(dialog.locator(".memorial-cross")).toBeVisible();
   await dialog.getByLabel("Falecido", { exact: true }).uncheck();
   await expect(dialog.locator(".memorial-cross")).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Guardar hóspede" }).click();
+  await expect(dialog).toBeVisible();
+  await expect(tutorPhone).toHaveJSProperty("validationMessage", "Confirme ou cancele o número antes de guardar o hóspede.");
+  await tutorPhone.press("Enter");
+  await expect(dialog).toBeVisible();
+  await expect(tutorPhone).toHaveValue("");
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     await dialog.screenshot({ path: testInfo.outputPath(`dog-form-${width}.png`) });
@@ -53,13 +69,26 @@ test("guest photos, custom prices, monthly calendar and hotel photo changes pers
   }
   await dialog.getByRole("button", { name: "Guardar hóspede" }).click();
   await expect(page.locator(".guestcard img")).toBeVisible();
+  const tutorPhonesOnCard = page.locator(".guestcard-phone");
+  await expect(tutorPhonesOnCard).toHaveText(["Maria · +351 910 000 000", "+351 920 000 000"]);
   await page.getByRole("button", { name: "Editar hóspede" }).click();
+  await dialog.getByRole("button", { name: "Editar telefone 1", exact: true }).click();
+  await expect(tutorPhone).toHaveValue("+351 910 000 000");
+  await expect(contactName).toHaveValue("Maria");
+  await tutorPhone.fill("+351 910 000 001");
+  await contactName.fill("Maria Costa");
+  await dialog.getByRole("button", { name: "Atualizar número", exact: true }).click();
   await expect(dialog.locator('[name="birthDate"]')).toHaveValue("2020-05-15");
   await expect(dialog.locator('[name="neutered"]')).toHaveValue("no");
   await expect(dialog.locator(".guest-photo-preview")).toBeVisible();
   await dialog.getByRole("button", { name: "Guardar hóspede" }).click();
   await page.getByRole("button", { name: "Reservas", exact: true }).click();
   await page.getByRole("button", { name: "Nova reserva", exact: true }).click();
+  await dialog.locator('[name="start"]').fill("");
+  await page.mouse.click(3, 3);
+  await expect(dialog).toHaveCount(0);
+  await page.getByRole("button", { name: "Nova reserva", exact: true }).click();
+  await expect(dialog.locator('[name="start"]')).not.toHaveValue("");
   await dialog
     .getByRole("radio", { name: "Definir preço personalizado", exact: true })
     .check();
@@ -83,6 +112,26 @@ test("guest photos, custom prices, monthly calendar and hotel photo changes pers
   await page
     .getByRole("button", { name: "Hóspedes e tutores", exact: true })
     .click();
+  const savedContacts = ["Maria Costa · +351 910 000 001", "+351 920 000 000"];
+  await expect(tutorPhonesOnCard).toHaveText(savedContacts);
+  await page.getByRole("button", { name: "Editar hóspede" }).click();
+  await contactName.fill("Não guardar");
+  await tutorPhone.fill("+351 930 000 000");
+  await addNumber.click();
+  await expect(dialog.locator(".dog-contact-list")).toContainText("Não guardar · +351 930 000 000");
+  await page.mouse.click(3, 3);
+  await expect(dialog).toHaveCount(0);
+  await expect(tutorPhonesOnCard).toHaveText(savedContacts);
+  await page.getByRole("button", { name: "Editar hóspede" }).click();
+  await expect(dialog.locator(".dog-contact-list li")).toHaveCount(2);
+  await dialog.getByRole("button", { name: "Remover telefone 1", exact: true }).click();
+  await expect(dialog.locator(".dog-contact-list")).toContainText("+351 920 000 000");
+  await dialog.getByRole("button", { name: "Guardar hóspede" }).click();
+  await expect(tutorPhonesOnCard).toHaveText(["+351 920 000 000"]);
+  await page.getByRole("button", { name: "Editar hóspede" }).click();
+  await dialog.getByRole("button", { name: "Remover telefone 1", exact: true }).click();
+  await dialog.getByRole("button", { name: "Guardar hóspede" }).click();
+  await expect(tutorPhonesOnCard).toHaveCount(0);
   await page
     .getByRole("button", { name: "Adicionar cão a este cliente" })
     .click();

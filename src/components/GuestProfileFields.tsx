@@ -4,6 +4,8 @@ import type { Guest } from "../types.ts";
 import { useLanguage } from "../context/LanguageContext.tsx";
 import { ClientPicker } from "./ClientPicker.tsx";
 import { GuestAgeFields } from "./GuestAgeFields.tsx";
+import { GuestContactFields } from "./GuestContactFields.tsx";
+import { guestContacts } from "../utils/clients.ts";
 import { photoSource } from "../utils/photo.ts";
 import { MemorialCross } from "./MemorialCross.tsx";
 import { PhotoCropper } from "./PhotoCropper.tsx";
@@ -96,13 +98,11 @@ export function GuestProfileFields({
                 await openCrop(source);
               } catch (error) {
                 if (source.startsWith("blob:")) URL.revokeObjectURL(source);
-                onError(
-                  error instanceof Error
-                    ? error.message
-                    : "Erro ao abrir imagem.",
-                );
+                if (mounted.current) {
+                  onError(error instanceof Error ? error.message : "Erro ao abrir imagem.");
+                }
               } finally {
-                onReading(false);
+                if (mounted.current) onReading(false);
               }
             }}
           />
@@ -111,7 +111,11 @@ export function GuestProfileFields({
               <button className="textbutton" type="button" disabled={reading} onClick={() => {
                 onReading(true);
                 onError("");
-                void openCrop(photo).catch(() => onError("Não foi possível abrir a imagem.")).finally(() => onReading(false));
+                void openCrop(photo).catch(() => {
+                  if (mounted.current) onError("Não foi possível abrir a imagem.");
+                }).finally(() => {
+                  if (mounted.current) onReading(false);
+                });
               }}>{t("Recortar fotografia")}</button>
               <button
                 className="textbutton"
@@ -176,6 +180,7 @@ export function GuestProfileFields({
           clients={clients}
           initial={guest?.owner ?? initialClient}
         />
+        <GuestContactFields initial={guestContacts(guest)} />
       </fieldset>
       <fieldset className="dog-form-section dog-status-section">
         <legend>{t("Estado do hóspede")}</legend>

@@ -88,7 +88,36 @@ test("permission failures preserve drafts and do not claim synchronization", asy
   await h.session.start(); h.receive(snapshot()); await until(() => h.session.state.status === "saved");
   h.session.update("capacity", 99); await until(() => h.session.state.status === "error");
   assert.equal(h.cache.draft!.data.capacity, 99); assert.match(h.session.state.error!.message, /Firestore/);
+  assert.equal(h.session.state.lastSavedRevision, 0);
   assert.equal((await h.session.flush()).capacity, 99, "A durable draft remains exportable when cloud access is denied");
+});
+test("only acknowledged local changes advance the save notification revision", async t => {
+  const h = harness(t, { committed: snapshot(), draft: null, migrated: true });
+  await h.session.start();
+  h.receive(snapshot("Remote hotel", 2));
+  await until(() => h.session.state.status === "saved");
+  assert.equal(h.session.state.lastSavedRevision, 0);
+
+  h.session.update("hotel", { ...h.session.state.data!.hotel! });
+  await h.session.flush();
+  const unchangedDraft = h.cache.draft;
+  assert.equal(unchangedDraft, null);
+
+  h.offline();
+  h.session.update("capacity", 40);
+  await h.session.flush();
+  assert.equal(h.session.state.lastSavedRevision, 0);
+
+  const draft = h.cache.draft!;
+  const saved = { id: draft.id, revision: 3, initialized: true, data: draft.data };
+  h.receive(saved, true);
+  assert.equal(h.session.state.lastSavedRevision, 0);
+  assert.equal(h.cache.draft?.id, draft.id);
+  h.reconnect();
+  await delay(0);
+  h.receive(saved);
+  await until(() => h.session.state.lastSavedRevision === 3);
+  assert.equal(h.cache.draft, null);
 });
 test("an interrupted first migration remains editable offline before the first cloud acknowledgement", async t => {
   const data = hotel("Migrating hotel");

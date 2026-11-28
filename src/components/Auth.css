@@ -113,24 +113,9 @@
   font-size: calc(13px * var(--text-scale, 1));
   line-height: 1.5;
 }
-.auth-card button:disabled,
-.account-bar button:disabled {
+.auth-card button:disabled {
   opacity: 0.6;
   cursor: wait;
-}
-.account-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px 20px;
-  padding: 6px 20px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  font-size: calc(12px * var(--text-scale, 1));
-}
-.account-bar > span {
-  overflow-wrap: anywhere;
 }
 .legal-links {
   display: flex;
@@ -148,24 +133,11 @@
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
-.account-bar button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  color: var(--accent-text);
-}
-.account-bar .form-error {
-  flex-basis: 100%;
-}
 @media (max-width: 480px) {
   .auth-screen {
     padding: 16px 12px;
   }
   .auth-card .brand-name {
     font-size: 24px;
-  }
-  .account-bar {
-    padding-inline: 12px;
   }
 }

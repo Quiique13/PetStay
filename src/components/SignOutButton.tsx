@@ -4,10 +4,9 @@ import { useAuth } from "../context/AuthContext.tsx";
 import { useHotel } from "../context/HotelContext.tsx";
 import { useLanguage } from "../context/LanguageContext.tsx";
 import { authErrorMessage } from "../services/auth-errors.ts";
-import { LegalLinks } from "./LegalLinks.tsx";
 
-export function AccountBar() {
-  const { user, logout } = useAuth();
+export function SignOutButton() {
+  const { logout } = useAuth();
   const storage = useHotel();
   const { t } = useLanguage();
   const [busy, setBusy] = useState(false);
@@ -37,11 +36,9 @@ export function AccountBar() {
   }
 
   return (
-    <div className="account-bar">
-      <span>{user?.email || user?.displayName}</span>
-      <LegalLinks />
-      <button disabled={busy} onClick={() => void leave()}>
-        <LogOut size={16} />
+    <>
+      <button className="sign-out" type="button" disabled={busy} onClick={() => void leave()}>
+        <LogOut size={19} aria-hidden="true" />
         {t(busy ? "Aguarde…" : "Terminar sessão")}
       </button>
       {error && (
@@ -49,6 +46,6 @@ export function AccountBar() {
           {t(error)}
         </p>
       )}
-    </div>
+    </>
   );
 }

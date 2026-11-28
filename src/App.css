@@ -972,6 +972,7 @@ h2 {
 footer {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   font-size: calc(9px * var(--text-scale, 1));
   color: var(--muted);
@@ -979,6 +980,51 @@ footer {
 }
 footer > span {
   margin-left: auto;
+}
+.footer-legal {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: calc(12px * var(--text-scale, 1));
+  line-height: 1.6;
+}
+.footer-contact {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.footer-legal .legal-links {
+  margin: 0;
+}
+.standalone-footer {
+  padding: 0 clamp(16px, 4vw, 48px) max(16px, env(safe-area-inset-bottom));
+}
+.profile-account-actions {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.sign-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 0;
+  color: var(--accent-text);
+  font-size: calc(12px * var(--text-scale, 1));
+}
+.sign-out:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 .app-version {
   white-space: nowrap;
@@ -1020,6 +1066,9 @@ footer > span {
 .guestcard h4 {
   font-size: calc(14px * var(--text-scale, 1));
   margin-top: 8px;
+}
+.guestcard-phone {
+  overflow-wrap: anywhere;
 }
 table {
   width: 100%;
@@ -1604,7 +1653,42 @@ tr:last-child td {
 }
 .cloud-sync-status span {
   flex: 1;
-  min-width: 220px;
+  min-width: min(220px, 100%);
+}
+.cloud-save-toast {
+  position: fixed;
+  z-index: 21;
+  top: max(12px, env(safe-area-inset-top));
+  inset-inline: 12px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  padding: 10px 16px;
+  flex-wrap: nowrap;
+  background: var(--surface);
+  color: var(--accent-text);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 12%);
+  font-size: calc(13px * var(--text-scale, 1));
+  pointer-events: none;
+}
+.cloud-save-toast span {
+  min-width: 0;
+}
+.cloud-save-toast svg {
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cloud-save-toast {
+    animation: cloud-save-enter 220ms ease-out;
+  }
+}
+@keyframes cloud-save-enter {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
 }
 .cloud-sync button {
   padding: 8px 12px;

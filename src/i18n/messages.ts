@@ -6,19 +6,48 @@ import { photoMessages } from "./photo-messages.ts";
 import { cloudMessages } from "./cloud-messages.ts";
 
 export const messages = {
-  "Informação legal": ["Legal information", "Informations légales", "Información legal"],
-  "Sobre o PetStay": ["About PetStay", "À propos de PetStay", "Acerca de PetStay"],
-  Privacidade: ["Privacy", "Confidentialité", "Privacidad"],
-  "Termos de utilização": ["Terms of use", "Conditions d’utilisation", "Condiciones de uso"],
-  "Cookies e armazenamento": ["Cookies and storage", "Cookies et stockage", "Cookies y almacenamiento"],
-  "Direitos e pedidos": ["Rights and requests", "Droits et demandes", "Derechos y solicitudes"],
-  "O Google partilha o seu email e perfil básico para iniciar sessão. Não pedimos acesso ao Gmail ou Google Drive. Consulte a informação de privacidade antes de continuar.": [
-    "Google shares your email and basic profile to sign in. We do not request Gmail or Google Drive access. Read the privacy information before continuing.",
-    "Google partage votre email et votre profil de base pour vous connecter. Nous ne demandons pas d’accès à Gmail ou Google Drive. Consultez les informations de confidentialité avant de continuer.",
-    "Google comparte tu email y perfil básico para iniciar sesión. No solicitamos acceso a Gmail o Google Drive. Consulta la información de privacidad antes de continuar.",
+  "Informação legal": [
+    "Legal information",
+    "Informations légales",
+    "Información legal",
   ],
-  "Cancelar reserva": ["Cancel reservation", "Annuler la réservation", "Cancelar reserva"],
-  "Cancelar reserva de {name}": ["Cancel reservation for {name}", "Annuler la réservation de {name}", "Cancelar reserva de {name}"],
+  "Sobre o PetStay": [
+    "About PetStay",
+    "À propos de PetStay",
+    "Acerca de PetStay",
+  ],
+  Privacidade: ["Privacy", "Confidentialité", "Privacidad"],
+  "Termos de utilização": [
+    "Terms of use",
+    "Conditions d’utilisation",
+    "Condiciones de uso",
+  ],
+  "Cookies e armazenamento": [
+    "Cookies and storage",
+    "Cookies et stockage",
+    "Cookies y almacenamiento",
+  ],
+  "Direitos e pedidos": [
+    "Rights and requests",
+    "Droits et demandes",
+    "Derechos y solicitudes",
+  ],
+  "O Google partilha o seu email e perfil básico para iniciar sessão. Não pedimos acesso ao Gmail ou Google Drive. Consulte a informação de privacidade antes de continuar.":
+    [
+      "Google shares your email and basic profile to sign in. We do not request Gmail or Google Drive access. Read the privacy information before continuing.",
+      "Google partage votre email et votre profil de base pour vous connecter. Nous ne demandons pas d’accès à Gmail ou Google Drive. Consultez les informations de confidentialité avant de continuer.",
+      "Google comparte tu email y perfil básico para iniciar sesión. No solicitamos acceso a Gmail o Google Drive. Consulta la información de privacidad antes de continuar.",
+    ],
+  "Cancelar reserva": [
+    "Cancel reservation",
+    "Annuler la réservation",
+    "Cancelar reserva",
+  ],
+  "Cancelar reserva de {name}": [
+    "Cancel reservation for {name}",
+    "Annuler la réservation de {name}",
+    "Cancelar reserva de {name}",
+  ],
   "Cancelar a reserva de {name} ({start} a {end})? A reserva será removida.": [
     "Cancel the reservation for {name} ({start} to {end})? The reservation will be removed.",
     "Annuler la réservation de {name} ({start} au {end}) ? La réservation sera supprimée.",
@@ -1100,6 +1129,35 @@ export const messages = {
   ],
   "Nome do cão": ["Dog’s name", "Nom du chien", "Nombre del perro"],
   "Nome do tutor": ["Owner’s name", "Nom du propriétaire", "Nombre del tutor"],
+  "Telefone do tutor": [
+    "Owner’s phone number",
+    "Téléphone du propriétaire",
+    "Teléfono del tutor",
+  ],
+  "Nome do contacto (opcional)": [
+    "Contact name (optional)",
+    "Nom du contact (facultatif)",
+    "Nombre del contacto (opcional)",
+  ],
+  "Adicionar número": ["Add number", "Ajouter le numéro", "Añadir número"],
+  "Atualizar número": ["Update number", "Mettre à jour le numéro", "Actualizar número"],
+  "Editar telefone {number}": [
+    "Edit phone number {number}",
+    "Modifier le numéro de téléphone {number}",
+    "Editar teléfono {number}",
+  ],
+  "Remover telefone {number}": [
+    "Remove phone number {number}",
+    "Supprimer le numéro de téléphone {number}",
+    "Eliminar teléfono {number}",
+  ],
+  "Confirme ou cancele o número antes de guardar o hóspede.": [
+    "Confirm or cancel the number before saving the guest.",
+    "Confirmez ou annulez le numéro avant d’enregistrer l’hôte.",
+    "Confirma o cancela el número antes de guardar el huésped.",
+  ],
+  Editar: ["Edit", "Modifier", "Editar"],
+  Remover: ["Remove", "Supprimer", "Eliminar"],
   Raça: ["Breed", "Race", "Raza"],
   "+ Adicionar primeiro um novo hóspede": [
     "+ Add a new guest first",

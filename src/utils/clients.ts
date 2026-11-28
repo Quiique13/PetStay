@@ -1,4 +1,14 @@
-import type { Guest } from "../types.ts";
+import type { Guest, GuestContact } from "../types.ts";
+
+export function guestContacts(guest?: Guest): GuestContact[] {
+  if (guest?.ownerContacts) return guest.ownerContacts;
+  const phones = guest?.ownerPhones ?? (guest?.ownerPhone ? [guest.ownerPhone] : []);
+  return phones.map((phone) => ({ phone }));
+}
+
+export function guestContactLabel({ name, phone }: GuestContact): string {
+  return name ? `${name} · ${phone}` : phone;
+}
 
 export function clientKey(name: string): string {
   return name.trim().replace(/\s+/g, " ").toLocaleLowerCase("pt-PT");

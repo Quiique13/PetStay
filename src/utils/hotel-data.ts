@@ -39,6 +39,10 @@ export function isStayType(value: unknown): value is StayType {
 function isHotelData(data: unknown): data is HotelData {
   const text = (value: unknown): value is string =>
     typeof value === "string" && value.trim().length > 0 && value.length <= 500;
+  const phone = (value: unknown) => text(value) && value.length <= 40;
+  const contact = (value: unknown) =>
+    isRecord(value) && phone(value.phone) &&
+    (value.name === undefined || (text(value.name) && value.name.length <= 100));
   const amount = (value: unknown) =>
     typeof value === "number" &&
     Number.isFinite(value) &&
@@ -108,6 +112,11 @@ function isHotelData(data: unknown): data is HotelData {
         isRecord(guest) &&
         text(guest.name) &&
         text(guest.owner) &&
+        (guest.ownerContacts === undefined ||
+          (Array.isArray(guest.ownerContacts) && guest.ownerContacts.every(contact))) &&
+        (guest.ownerPhone === undefined || phone(guest.ownerPhone)) &&
+        (guest.ownerPhones === undefined ||
+          (Array.isArray(guest.ownerPhones) && guest.ownerPhones.every(phone))) &&
         text(guest.breed) &&
         isAgeGroup(guest.age) &&
         (guest.birthDate === undefined || (isBirthDate(guest.birthDate) && ageInMonths(guest.birthDate) >= 0)) &&

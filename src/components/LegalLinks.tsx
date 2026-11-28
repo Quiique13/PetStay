@@ -1,4 +1,14 @@
 import { useLanguage } from "../context/LanguageContext.tsx";
+import operator from "../../legal/operator.json";
+
+export function LegalContactLinks() {
+  return (
+    <div className="footer-legal">
+      <a className="footer-contact" href={`mailto:${operator.supportEmail}`}>{operator.supportEmail}</a>
+      <LegalLinks />
+    </div>
+  );
+}
 
 export function LegalLinks({ disclosure = false }: { disclosure?: boolean }) {
   const { t } = useLanguage();
