@@ -40,6 +40,7 @@ test("native Google credentials establish the React session and persist after re
   await page.reload();
   await expect(page.getByLabel("Nome do hotel", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Terminar sessão", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Bem-vindo ao PetStay" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Bem-vindo ao PetStay" })).toBeVisible();
 });
