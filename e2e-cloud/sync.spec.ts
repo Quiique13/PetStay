@@ -76,6 +76,7 @@ test("two devices sync every hotel field and large photos; offline drafts surviv
     await expect(b.getByLabel("O seu nome", { exact: true })).toHaveValue("Newer cloud owner");
     await expect(syncToast(b)).toBeHidden();
     await b.reload();
+    await expect(b.locator(".heading h1")).toContainText("Olá, Newer", { timeout: 30000 });
     await b.getByRole("button", { name: "Definições", exact: true }).click();
     await expect(b.getByLabel("O seu nome", { exact: true })).toHaveValue("Newer cloud owner");
     await expect(syncToast(b)).toBeHidden();
