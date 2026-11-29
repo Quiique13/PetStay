@@ -813,6 +813,20 @@ h2 {
   );
   overflow: hidden;
 }
+.bookingpanel [data-stay-type="Boarding"] {
+  --stay-bg: var(--accent-text);
+  --stay-text: var(--surface);
+}
+.bookingpanel [data-stay-type="Daycare"] {
+  --stay-bg: var(--warm-bg);
+  --stay-text: color-mix(in srgb, var(--warm-text) 90%, var(--text));
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.stay,
+.legend > span {
+  background: var(--stay-bg);
+  color: var(--stay-text);
+}
 .stay {
   position: absolute;
   top: 18px;
@@ -823,50 +837,35 @@ h2 {
   gap: 6px;
   text-align: left;
   font-size: calc(9px * var(--text-scale, 1));
-  padding: 0 10px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  padding: 0 7px;
   white-space: nowrap;
   overflow: hidden;
+  transition-property: transform;
 }
-.stay span {
+.stay-icon {
+  flex: none;
+  font-size: 1.3em;
+  line-height: 1;
+}
+.stay-status {
   margin-left: auto;
   font-size: calc(8px * var(--text-scale, 1));
-  opacity: 0.7;
-}
-.stay1 {
-  background: var(--warm-bg);
-  color: var(--warm-text);
-}
-.stay2 {
-  background: var(--warm-bg);
-  color: var(--warm-text);
-}
-.stay3 {
-  background: var(--violet-bg);
-  color: var(--violet-text);
 }
 .legend {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 17px;
   padding: 15px 23px;
-  font-size: calc(9px * var(--text-scale, 1));
-  color: var(--muted);
 }
 .legend > span {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-.legend i {
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: var(--accent-border);
-}
-.legend > span:nth-child(2) i {
-  background: var(--warm-border);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: calc(11px * var(--text-scale, 1));
+  font-weight: 700;
 }
 .legend button {
   display: flex;
@@ -1515,7 +1514,6 @@ tr:last-child td {
   }
   .legend {
     padding: 14px;
-    font-size: calc(8px * var(--text-scale, 1));
     gap: 10px;
   }
   .legend button {

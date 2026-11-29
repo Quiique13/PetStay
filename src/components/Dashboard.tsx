@@ -532,7 +532,7 @@ export default function Dashboard() {
                       </div>
                     ))}
                   </div>
-                  {calendarGuests.map((g, i) => (
+                  {calendarGuests.map((g) => (
                     <div className="calrow" key={g.name}>
                       <div className="guestcell">
                         <span className="guest-avatar">
@@ -554,16 +554,19 @@ export default function Dashboard() {
                           .map((b, j) => (
                             <button
                               key={j}
-                              className={"stay stay" + i}
+                              className="stay"
+                              data-stay-type={b.type}
                               style={{
                                 left: `${(Math.max(0, (Date.parse(b.start) - monthStart) / 86400000) * 100) / daysInMonth}%`,
                                 width: `${(((Math.min(monthEnd, Date.parse(b.type === "Daycare" ? b.start : b.end) + 86400000) - Math.max(monthStart, Date.parse(b.start))) / 86400000) * 100) / daysInMonth}%`,
                               }}
                               onClick={() => editBooking(b)}
                             >
-                              {b.type === "Daycare" ? "☀" : "☾"}{" "}
+                              <span className="stay-icon" aria-hidden="true">
+                                {b.type === "Daycare" ? "☀" : "☾"}
+                              </span>{" "}
                               {t(stayLabels[b.type] ?? b.type)}
-                              <span>{b.paid ? t("Pago") : t("Pendente")}</span>
+                              <span className="stay-status">{b.paid ? t("Pago") : t("Pendente")}</span>
                             </button>
                           ))}
                       </div>
@@ -575,11 +578,11 @@ export default function Dashboard() {
                 </div>
               )}
               <div className="legend">
-                <span>
-                  <i /> {t("Hotel")}
+                <span data-stay-type="Boarding">
+                  <span className="stay-icon" aria-hidden="true">☾</span> {t("Hotel")}
                 </span>
-                <span>
-                  <i /> {t("Creche")}
+                <span data-stay-type="Daycare">
+                  <span className="stay-icon" aria-hidden="true">☀</span> {t("Creche")}
                 </span>
                 <button onClick={() => P("Bookings")}>
                   {t("Ver todas as reservas")} <ArrowUpRight size={15} />
