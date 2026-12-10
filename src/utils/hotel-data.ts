@@ -121,6 +121,7 @@ function isHotelData(data: unknown): data is HotelData {
         isAgeGroup(guest.age) &&
         (guest.birthDate === undefined || (isBirthDate(guest.birthDate) && ageInMonths(guest.birthDate) >= 0)) &&
         image(guest.photo) &&
+        (guest.notes === undefined || typeof guest.notes === "string") &&
         (guest.neutered === undefined || typeof guest.neutered === "boolean") &&
         (guest.deceased === undefined || typeof guest.deceased === "boolean"),
     )

@@ -25,6 +25,7 @@ export interface Guest {
   age: AgeGroup;
   birthDate?: string;
   photo?: string;
+  notes?: string;
   neutered?: boolean;
   deceased?: boolean;
 }

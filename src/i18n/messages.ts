@@ -309,6 +309,7 @@ export const messages = {
     "Photo du pensionnaire",
     "Foto del huésped",
   ],
+  "Notas sobre o hóspede (opcional)": ["Pet notes (optional)", "Informations complémentaires (facultatif)", "Notas sobre la mascota (opcional)"],
   Castrado: ["Neutered", "Castré", "Castrado"],
   "Não castrado": ["Not neutered", "Non castré", "No castrado"],
   "Castração por indicar": [

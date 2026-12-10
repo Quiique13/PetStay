@@ -481,7 +481,8 @@
     .season-add,
     .upload-avatar,
     input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),
-    select
+    select,
+    textarea
   ) {
   border-radius: var(--control-radius);
 }
@@ -492,7 +493,8 @@
   border-radius: var(--nav-radius);
 }
 :root input,
-:root select {
+:root select,
+:root textarea {
   background: var(--surface);
 }
 input[type="checkbox"],
@@ -502,7 +504,8 @@ input[type="radio"] {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible {
   outline-color: var(--focus);
 }
 ::selection {

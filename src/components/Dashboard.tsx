@@ -4,7 +4,12 @@ import { useBirthdayAlerts } from "../hooks/useBirthdayAlerts.ts";
 import { BirthdayNotifications } from "./BirthdayNotifications.tsx";
 import { BirthdaysCalendar } from "./BirthdaysCalendar.tsx";
 import { BookingPriceFields } from "./BookingPriceFields.tsx";
-import { clientKey, groupClients, guestContacts, guestContactLabel } from "../utils/clients.ts";
+import {
+  clientKey,
+  groupClients,
+  guestContacts,
+  guestContactLabel,
+} from "../utils/clients.ts";
 import { ModalBackdrop } from "./ModalBackdrop.tsx";
 import {
   ageGroupFromBirth,
@@ -128,12 +133,23 @@ export default function Dashboard() {
     S("booking");
   }
   function cancelBooking(booking: Booking) {
-    if (!window.confirm(t("Cancelar a reserva de {name} ({start} a {end})? A reserva será removida.", {
-      name: booking.dog,
-      start: formatDate(booking.start),
-      end: formatDate(booking.end),
-    }))) return;
-    persist("bookings", bookings.filter((item) => item !== booking));
+    if (
+      !window.confirm(
+        t(
+          "Cancelar a reserva de {name} ({start} a {end})? A reserva será removida.",
+          {
+            name: booking.dog,
+            start: formatDate(booking.start),
+            end: formatDate(booking.end),
+          },
+        ),
+      )
+    )
+      return;
+    persist(
+      "bookings",
+      bookings.filter((item) => item !== booking),
+    );
     if (modal === "booking") S(null);
   }
   const month = calendarDate.getMonth(),
@@ -146,7 +162,9 @@ export default function Dashboard() {
       Date.parse(booking.start) < monthEnd &&
       (booking.type === "Daycare"
         ? Date.parse(booking.start)
-        : Date.parse(booking.end)) + 86400000 > monthStart,
+        : Date.parse(booking.end)) +
+        86400000 >
+        monthStart,
   );
   const calendarDogs = new Set(calendarBookings.map((booking) => booking.dog));
   const calendarGuests = guests.filter((guest) => calendarDogs.has(guest.name));
@@ -327,27 +345,29 @@ export default function Dashboard() {
         </header>
         <section className="content">
           {isMobileApp && !isNativeApp && <InstallMobile />}
-          {!storage.cloud && <div
-            className={`storage-status ${storage.error ? "storage-error" : ""}`}
-          >
-            <span role={storage.error ? "alert" : "status"}>
-              {storage.error
-                ? t(storage.error.message)
-                : storage.status === "saving"
-                  ? t("A guardar neste dispositivo…")
-                  : t("Dados guardados neste dispositivo.")}
-            </span>
-            {storage.error &&
-              (storage.error.status === 409 ? (
-                <button onClick={() => window.location.reload()}>
-                  {t("Recarregar dados")}
-                </button>
-              ) : (
-                <button onClick={storage.retry}>
-                  {t("Tentar guardar novamente")}
-                </button>
-              ))}
-          </div>}
+          {!storage.cloud && (
+            <div
+              className={`storage-status ${storage.error ? "storage-error" : ""}`}
+            >
+              <span role={storage.error ? "alert" : "status"}>
+                {storage.error
+                  ? t(storage.error.message)
+                  : storage.status === "saving"
+                    ? t("A guardar neste dispositivo…")
+                    : t("Dados guardados neste dispositivo.")}
+              </span>
+              {storage.error &&
+                (storage.error.status === 409 ? (
+                  <button onClick={() => window.location.reload()}>
+                    {t("Recarregar dados")}
+                  </button>
+                ) : (
+                  <button onClick={storage.retry}>
+                    {t("Tentar guardar novamente")}
+                  </button>
+                ))}
+            </div>
+          )}
           <div className="heading">
             <div>
               <div className="eyebrow">
@@ -566,7 +586,9 @@ export default function Dashboard() {
                                 {b.type === "Daycare" ? "☀" : "☾"}
                               </span>{" "}
                               {t(stayLabels[b.type] ?? b.type)}
-                              <span className="stay-status">{b.paid ? t("Pago") : t("Pendente")}</span>
+                              <span className="stay-status">
+                                {b.paid ? t("Pago") : t("Pendente")}
+                              </span>
                             </button>
                           ))}
                       </div>
@@ -579,10 +601,16 @@ export default function Dashboard() {
               )}
               <div className="legend">
                 <span data-stay-type="Boarding">
-                  <span className="stay-icon" aria-hidden="true">☾</span> {t("Hotel")}
+                  <span className="stay-icon" aria-hidden="true">
+                    ☾
+                  </span>{" "}
+                  {t("Hotel")}
                 </span>
                 <span data-stay-type="Daycare">
-                  <span className="stay-icon" aria-hidden="true">☀</span> {t("Creche")}
+                  <span className="stay-icon" aria-hidden="true">
+                    ☀
+                  </span>{" "}
+                  {t("Creche")}
                 </span>
                 <button onClick={() => P("Bookings")}>
                   {t("Ver todas as reservas")} <ArrowUpRight size={15} />
@@ -713,7 +741,10 @@ export default function Dashboard() {
                           <small>{t("TUTOR")}</small>
                           <h4>{g.owner}</h4>
                           {guestContacts(g).map((contact, index) => (
-                            <p className="guestcard-phone" key={`${index}-${contact.phone}`}>
+                            <p
+                              className="guestcard-phone"
+                              key={`${index}-${contact.phone}`}
+                            >
                               {guestContactLabel(contact)}
                             </p>
                           ))}
@@ -843,7 +874,9 @@ export default function Dashboard() {
                         <button
                           type="button"
                           className="secondary"
-                          aria-label={t("Cancelar reserva de {name}", { name: b.dog })}
+                          aria-label={t("Cancelar reserva de {name}", {
+                            name: b.dog,
+                          })}
                           onClick={() => cancelBooking(b)}
                         >
                           {t("Cancelar reserva")}
@@ -1203,10 +1236,12 @@ export default function Dashboard() {
                       return;
                     }
                     const contactNames = fields.getAll("ownerContactName");
-                    const ownerContacts = fields.getAll("ownerContactPhone").map((phone, index) => ({
-                      phone: String(phone),
-                      name: String(contactNames[index] ?? "") || undefined,
-                    }));
+                    const ownerContacts = fields
+                      .getAll("ownerContactPhone")
+                      .map((phone, index) => ({
+                        phone: String(phone),
+                        name: String(contactNames[index] ?? "") || undefined,
+                      }));
                     persist("guests", [
                       ...guests.filter((g) => g.name !== editingGuest),
                       {
@@ -1217,12 +1252,15 @@ export default function Dashboard() {
                               clientKey(client.name) ===
                               clientKey(field("owner")),
                           )?.name ?? field("owner").trim().replace(/\s+/g, " "),
-                        ownerContacts: ownerContacts.length ? ownerContacts : undefined,
+                        ownerContacts: ownerContacts.length
+                          ? ownerContacts
+                          : undefined,
                         breed: field("breed"),
                         age,
                         birthDate: birthDate || undefined,
                         photo: guestPhoto,
                         deceased: field("deceased") === "on",
+                        notes: field("notes").trim(),
                         neutered:
                           field("neutered") === ""
                             ? undefined
@@ -1361,7 +1399,9 @@ export default function Dashboard() {
                         name="intactSurcharge"
                         defaultChecked={savedBooking?.intactSurcharge}
                       />
-                      <span>{t("Aplicar +2 € por noite/dia se não for castrado")}</span>
+                      <span>
+                        {t("Aplicar +2 € por noite/dia se não for castrado")}
+                      </span>
                     </label>
                     <p className="hint">
                       {t(
@@ -1373,16 +1413,18 @@ export default function Dashboard() {
                 {formError && (
                   <div className="form-error" role="alert">
                     <p>{t(formError)}</p>
-                    {modal === "booking" && <button
-                      type="button"
-                      className="textbutton"
-                      onClick={() => {
-                        S(null);
-                        P("Pricing & seasons");
-                      }}
-                    >
-                      {t("Definir preços")}
-                    </button>}
+                    {modal === "booking" && (
+                      <button
+                        type="button"
+                        className="textbutton"
+                        onClick={() => {
+                          S(null);
+                          P("Pricing & seasons");
+                        }}
+                      >
+                        {t("Definir preços")}
+                      </button>
+                    )}
                   </div>
                 )}
                 <button

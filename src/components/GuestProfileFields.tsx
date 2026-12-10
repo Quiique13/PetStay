@@ -37,18 +37,26 @@ export function GuestProfileFields({
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
-    return () => { mounted.current = false; };
+    return () => {
+      mounted.current = false;
+    };
   }, []);
-  useEffect(() => () => {
-    if (cropImage?.src.startsWith("blob:")) URL.revokeObjectURL(cropImage.src);
-  }, [cropImage]);
+  useEffect(
+    () => () => {
+      if (cropImage?.src.startsWith("blob:"))
+        URL.revokeObjectURL(cropImage.src);
+    },
+    [cropImage],
+  );
   async function openCrop(source: string) {
     const image = new Image();
     image.src = source;
     try {
       await image.decode();
     } catch {
-      throw new Error("Não foi possível abrir a imagem. Tente outra fotografia.");
+      throw new Error(
+        "Não foi possível abrir a imagem. Tente outra fotografia.",
+      );
     }
     if (mounted.current) setCropImage(image);
     else if (source.startsWith("blob:")) URL.revokeObjectURL(source);
@@ -99,7 +107,11 @@ export function GuestProfileFields({
               } catch (error) {
                 if (source.startsWith("blob:")) URL.revokeObjectURL(source);
                 if (mounted.current) {
-                  onError(error instanceof Error ? error.message : "Erro ao abrir imagem.");
+                  onError(
+                    error instanceof Error
+                      ? error.message
+                      : "Erro ao abrir imagem.",
+                  );
                 }
               } finally {
                 if (mounted.current) onReading(false);
@@ -108,15 +120,25 @@ export function GuestProfileFields({
           />
           {photo && (
             <div className="dog-photo-actions">
-              <button className="textbutton" type="button" disabled={reading} onClick={() => {
-                onReading(true);
-                onError("");
-                void openCrop(photo).catch(() => {
-                  if (mounted.current) onError("Não foi possível abrir a imagem.");
-                }).finally(() => {
-                  if (mounted.current) onReading(false);
-                });
-              }}>{t("Recortar fotografia")}</button>
+              <button
+                className="textbutton"
+                type="button"
+                disabled={reading}
+                onClick={() => {
+                  onReading(true);
+                  onError("");
+                  void openCrop(photo)
+                    .catch(() => {
+                      if (mounted.current)
+                        onError("Não foi possível abrir a imagem.");
+                    })
+                    .finally(() => {
+                      if (mounted.current) onReading(false);
+                    });
+                }}
+              >
+                {t("Recortar fotografia")}
+              </button>
               <button
                 className="textbutton"
                 type="button"
@@ -159,6 +181,10 @@ export function GuestProfileFields({
             />
           </label>
         </div>
+        <label>
+          {t("Notas sobre o hóspede (opcional)")}
+          <textarea name="notes" rows={3} defaultValue={guest?.notes ?? ""} />
+        </label>
         <GuestAgeFields guest={guest} />
         <label>
           {t("Castrado")}
@@ -199,10 +225,16 @@ export function GuestProfileFields({
           )}
         </p>
       </fieldset>
-      {cropImage && <PhotoCropper image={cropImage} onCancel={() => setCropImage(null)} onUse={next => {
-        onPhoto(next);
-        setCropImage(null);
-      }} />}
+      {cropImage && (
+        <PhotoCropper
+          image={cropImage}
+          onCancel={() => setCropImage(null)}
+          onUse={(next) => {
+            onPhoto(next);
+            setCropImage(null);
+          }}
+        />
+      )}
     </>
   );
 }

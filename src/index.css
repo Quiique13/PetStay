@@ -19,13 +19,15 @@ body {
 }
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
 }
 button,
 a,
 input,
-select {
+select,
+textarea {
   -webkit-tap-highlight-color: transparent;
 }
 button {
@@ -43,7 +45,8 @@ a {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid #d8a149;
   outline-offset: 3px;
 }
@@ -65,13 +68,17 @@ small {
   font-size: calc(11px * var(--text-scale, 1));
 }
 input,
-select {
+select,
+textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 9px 11px;
   background: #fff;
   color: inherit;
   min-width: 0;
+}
+textarea {
+  resize: vertical;
 }
 input[type="number"] {
   width: 80px;
