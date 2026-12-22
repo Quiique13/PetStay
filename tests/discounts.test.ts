@@ -2,6 +2,19 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { bookingPrice, defaultData, validateData } from "../src/utils/hotel-data.ts";
 
+test("booking names tolerate extra spaces without confusing legacy guests", () => {
+  const data = fixture();
+  data.guests[0].name = " Julie   May ";
+  const price = (dog: string) =>
+    bookingPrice(data, dog, "2026-12-22", "2026-12-27", "Boarding");
+  assert.equal(price("Julie May"), 50);
+  data.rates.Senior = [15, 25];
+  data.guests.push({ ...data.guests[0], name: "Julie May", age: "Senior" });
+  assert.equal(price("Julie May"), 75);
+  assert.equal(price(" Julie   May "), 50);
+  assert.throws(() => price("Julie May "));
+});
+
 function fixture() {
   const data = defaultData();
   data.guests = [{ name: "Bobi", owner: "Ana", breed: "Labrador", age: "Adult", neutered: false }];

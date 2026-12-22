@@ -48,7 +48,7 @@ import {
   CartesianGrid,
 } from "recharts";
 import { useHotel } from "../context/HotelContext.tsx";
-import { bookingPrice, isAgeGroup, isStayType } from "../utils/hotel-data.ts";
+import { bookingPrice, isAgeGroup, isStayType, normalizeGuestName } from "../utils/hotel-data.ts";
 import { asStorageError } from "../types.ts";
 import type { Booking, HotelData } from "../types.ts";
 import { Brand } from "./Brand.tsx";
@@ -1226,10 +1226,12 @@ export default function Dashboard() {
                       ? ageGroupFromBirth(birthDate)
                       : field("age");
                     if (!isAgeGroup(age)) return;
+                    const guestName = normalizeGuestName(field("name"));
                     if (
                       guests.some(
                         (g) =>
-                          g.name === field("name") && g.name !== editingGuest,
+                          normalizeGuestName(g.name) === guestName &&
+                          g.name !== editingGuest,
                       )
                     ) {
                       setFormError("Já existe um hóspede com este nome.");
@@ -1245,7 +1247,7 @@ export default function Dashboard() {
                     persist("guests", [
                       ...guests.filter((g) => g.name !== editingGuest),
                       {
-                        name: field("name"),
+                        name: guestName,
                         owner:
                           clients.find(
                             (client) =>
@@ -1272,7 +1274,7 @@ export default function Dashboard() {
                         "bookings",
                         bookings.map((b) =>
                           b.dog === editingGuest
-                            ? { ...b, dog: field("name") }
+                            ? { ...b, dog: guestName }
                             : b,
                         ),
                       );
@@ -1353,7 +1355,9 @@ export default function Dashboard() {
                         defaultValue={savedBooking?.dog}
                       >
                         {guests.map((g) => (
-                          <option key={g.name}>{g.name}</option>
+                          <option key={g.name} value={g.name}>
+                            {g.name}
+                          </option>
                         ))}
                       </select>
                     </label>

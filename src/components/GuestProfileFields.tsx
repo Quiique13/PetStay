@@ -166,6 +166,7 @@ export function GuestProfileFields({
             </span>
             <input
               name="name"
+              pattern=".*\S.*"
               required
               maxLength={100}
               defaultValue={guest?.name ?? ""}

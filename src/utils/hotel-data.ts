@@ -194,6 +194,19 @@ export function validateData(data: unknown): HotelData {
   return data;
 }
 
+export function normalizeGuestName(name: string): string {
+  return name.trim().replace(/\s+/g, " ");
+}
+
+function findBookingGuest(guests: HotelData["guests"], dog: string) {
+  // Legacy names can differ only by whitespace. Never guess between them.
+  const exact = guests.find((guest) => guest.name === dog);
+  if (exact) return exact;
+  const name = normalizeGuestName(dog);
+  const matches = guests.filter((guest) => normalizeGuestName(guest.name) === name);
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
 export function bookingPrice(
   data: HotelData,
   dog: string,
@@ -202,7 +215,7 @@ export function bookingPrice(
   type: StayType,
   options: { customTotal?: number; customRate?: number; discountPercent?: number; intactSurcharge?: boolean } = {},
 ): number {
-  const guest = data.guests.find((item) => item.name === dog);
+  const guest = findBookingGuest(data.guests, dog);
   if (!guest)
     throw new Error(
       "Adicione e selecione um hóspede antes de criar a reserva.",

@@ -7,7 +7,9 @@ test("edit a filtered saved booking, preserve payment, cancel, and restore seaso
   await page.clock.setFixedTime(new Date("2027-07-15T12:00:00"));
   const data = defaultData();
   data.hotel = { name: "Hotel", owner: "Ana", avatar: "" };
-  data.guests = ["Bobi", "Luna", "No booking"].map((name) => ({
+  // The select must preserve whitespace in the saved guest key.
+  const guestName = "Luna ";
+  data.guests = ["Bobi", guestName, "No booking"].map((name) => ({
     name,
     owner: "Maria",
     breed: "Labrador",
@@ -26,7 +28,7 @@ test("edit a filtered saved booking, preserve payment, cancel, and restore seaso
       total: 30,
     },
     {
-      dog: "Luna",
+      dog: guestName,
       start: "2027-07-14",
       end: "2027-07-16",
       type: "Boarding",
@@ -60,7 +62,7 @@ test("edit a filtered saved booking, preserve payment, cancel, and restore seaso
     .getByRole("button", { name: "Editar reserva de Luna", exact: true })
     .click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.locator('[name="dog"]')).toHaveValue("Luna");
+  await expect(dialog.locator('[name="dog"]')).toHaveValue(guestName);
   await expect(dialog.locator('[name="start"]')).toHaveValue("2027-07-14");
   await expect(dialog.locator('[name="customTotal"]')).toHaveValue("45");
   await expect(dialog.locator('[name="intactSurcharge"]')).toBeChecked();
